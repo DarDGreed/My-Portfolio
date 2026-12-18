@@ -167,6 +167,17 @@ export function generateResumeDocument(): jsPDF {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
   doc.setTextColor(15, 23, 42);
+  doc.text("PROGRAMMING (JAVA) NC III", margin, y);
+  y += 4;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  doc.setTextColor(100, 116, 139);
+  doc.text("TESDA National Certificate III in Java Programming after successful assessment.", margin, y);
+  y += 6;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9.5);
+  doc.setTextColor(15, 23, 42);
   doc.text(
     "National Certificate II in Computer Systems Servicing (NCII CSS)",
     margin,

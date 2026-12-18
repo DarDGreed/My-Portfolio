@@ -59,26 +59,27 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       >
         
         {/* Modal Toolbar (hidden during print) */}
-        <div className="flex justify-between items-center bg-[#FAFAF9] border-b border-[#E5E5E2] px-6 py-4 print:hidden">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-mono font-medium tracking-tight text-zinc-700">James_Darrel_G_Umpad_Resume.pdf</span>
+        <div className="flex justify-between items-center gap-2 bg-[#FAFAF9] border-b border-[#E5E5E2] px-4 sm:px-6 py-3.5 sm:py-4 print:hidden">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span className="text-[11px] sm:text-xs font-mono font-medium tracking-tight text-zinc-700 truncate">James_Darrel_G_Umpad_Resume.pdf</span>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               onClick={handleDownload}
-              className="px-4 py-1.5 rounded-full bg-[#121212] hover:bg-black text-white font-sans text-xs font-medium inline-flex items-center gap-1.5 transition duration-150 cursor-pointer shadow-xs active:scale-95"
+              className="px-3 sm:px-4 py-1.5 rounded-full bg-[#121212] hover:bg-black text-white font-sans text-[11px] sm:text-xs font-medium inline-flex items-center gap-1.5 transition duration-150 cursor-pointer shadow-xs active:scale-95"
               title="Download Resume PDF"
             >
               {downloading ? (
                 <>
                   <Check size={13} className="text-emerald-400" />
-                  <span>Downloading...</span>
+                  <span className="hidden sm:inline">Downloading...</span>
                 </>
               ) : (
                 <>
                   <Download size={13} />
-                  <span>Download Resume</span>
+                  <span className="hidden sm:inline">Download Resume</span>
+                  <span className="sm:hidden">PDF</span>
                 </>
               )}
             </button>
@@ -101,7 +102,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         </div>
 
         {/* Modal Resume Document Workspace */}
-        <div className="p-8 md:p-12 overflow-y-auto select-text font-sans text-zinc-800 bg-white print:p-0 print:overflow-visible">
+        <div className="p-5 sm:p-8 md:p-12 overflow-y-auto select-text font-sans text-zinc-800 bg-white print:p-0 print:overflow-visible">
           
           <div id="print-section" className="space-y-8 max-w-3xl mx-auto">
             {/* Document Header */}
@@ -247,6 +248,17 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               </div>
 
               <div className="space-y-3 text-xs">
+                {/* PROGRAMMING (JAVA) NC III */}
+                <div className="p-3 rounded-lg border border-zinc-200 bg-zinc-50/50">
+                  <div className="flex items-center gap-2 font-semibold text-zinc-900">
+                    <CheckCircle2 size={14} className="text-sky-600 shrink-0" />
+                    <span>PROGRAMMING (JAVA) NC III</span>
+                  </div>
+                  <p className="text-zinc-500 text-[11px] mt-0.5 ml-5">
+                    TESDA National Certificate III in Java Programming after successful assessment.
+                  </p>
+                </div>
+
                 {/* NCII CSS */}
                 <div className="p-3 rounded-lg border border-zinc-200 bg-zinc-50/50">
                   <div className="flex items-center gap-2 font-semibold text-zinc-900">
